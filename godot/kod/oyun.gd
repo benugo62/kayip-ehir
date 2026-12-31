@@ -2,6 +2,10 @@ extends Node3D
 # Kayıp Şehir: oyun beynini başlatır, tuşları iletir, gelen kareyi çizer
 var sah: Node3D; var ses: Node; var ara: CanvasLayer; var srv: TCPServer; var s: StreamPeerTCP; var pid := -1; var hazir := false; var bekl := false; var E: Array = []; var t0 := 0; var yakN := 0; var gN := 0; var topN := 2723; var mod := ""; var kilit := false; var sin := {}; var ft := .016; var yv := 0.0; var otoK := 2; var olcek := 1.0; var qA := -1; var iyi := 0.0; var bs := [0.0, 0.0]; var ANAHTAR := ""; var kap := 0; var sonB := Vector2(-1, -1); var kareNo := 0; var basm := {}
 func _ready() -> void:
+	var ek4 := OS.get_executable_path().get_base_dir().path_join("sinema.pck")
+	for q in OS.get_cmdline_user_args():
+		if q.begins_with("--ek4="): ek4 = q.substr(6)
+	if FileAccess.file_exists(ek4): print("sinema paketi ", ProjectSettings.load_resource_pack(ek4, false))
 	t0 = Time.get_ticks_msec(); Input.use_accumulated_input = false; process_mode = Node.PROCESS_MODE_ALWAYS; sah = Node3D.new(); sah.set_script(load("res://kod/sahne.gd")); add_child(sah); ses = Node.new(); ses.set_script(load("res://kod/ses.gd")); add_child(ses); ara = CanvasLayer.new(); ara.set_script(load("res://kod/arayuz.gd")); add_child(ara); ara.olay.connect(func(e): E.append(e)); ara.cik.connect(func(): get_tree().quit())
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--"): sin[a.get_slice("=", 0)] = a.substr(a.find("=") + 1) if "=" in a else "1"
 	var ay := ConfigFile.new(); if ay.load("user://goruntu.cfg") == OK and ay.has_section_key("g", "k3"): sev = clampi(ay.get_value("g", "k3", 5), 0, 7)
