@@ -1,0 +1,18 @@
+# kurulan paketler, üretilen dosyalar, anahtarlar
+node_modules/
+__pycache__/
+*.pyc
+.env*
+*.pem
+*.key
+*.zip
+*.exe
+*.pck
+godot/.godot/
+# hazirla.py web/ kaynağından üretir
+godot/beyin/js/
+godot/beyin/vendor/
+godot/beyin/index.html
+godot/beyin/kayit/
+godot/beyin/veri/assets/*
+!godot/beyin/veri/assets/ek/

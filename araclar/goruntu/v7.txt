@@ -1,0 +1,9 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+__g.begin(true);0@.3@
+__g.finish();M.restore(2,[],[],{});G.fadeT=0;__g.C.fx.fade=0;K.EK.sil=[1,1,1,1];K.EK.com=4;M.place(0,2,3.14);M.H.silahSec(3);IL(1.5);window.KM=(dx,y,dz,ly,f)=>{__kam=(c)=>{const p=M.player.pos;c.position.set(p.x+dx,y,p.z+dz);c.lookAt(p.x,ly,p.z);c.fov=f;c.updateProjectionMatrix()}};KM(1.4,1.4,-2.2,.95,42);0@.1@f1@4
+M.H.silahSec(2);IL(1);KM(1.5,1.25,-1.7,.85,40);0@.1@f6@4
+__kam=null;M.place(0,2,3.14);{const h=K.CN.hepsi;let i=0;for(const b of h.KUS)if(i<9){b.st='yer';b.kat=1;b.t=0;b.e=9;b.is=i==4?.2:.5;b.x=1.5+(i%3)*.38;b.z=-1.2-(i/3|0)*.45;b.y=.0;b.yw=i*.9;i++}IL(.12);const q=h.KUS[4];for(let k=0;k<9;k++)h.KUS[k].y=__g.world?.floorAt?.(1.8,-1.6,.5)??0;__kam=(c)=>{c.position.set(q.x+.5,q.y+.55,q.z+1.35);c.lookAt(q.x,q.y+.1,q.z);c.fov=42;c.updateProjectionMatrix()}}0@.1@f2@4
+G.lock=0;__kam=null;M.H.silahSec(1);M.place(0,2,3.14);__g.fox.on=true;__g.fox.vis=1;__g.fox.pos.set(1,0,1.4);IL(9);0@.1@
+{const F=M.ITEMS.find(i=>/Tilkiye|sev$/.test(i.t||'')&&!/Deve/.test(i.t));K.EK.ad='Fıstık';IL(.1);F.f();IL(1.9);const f=__g.fox.pos;__kam=(c)=>{const p=M.player.pos,mx=(p.x+f.x)/2,mz=(p.z+f.z)/2,a=Math.atan2(f.x-p.x,f.z-p.z)+.8;c.position.set(mx+Math.sin(a)*1.7,.95,mz+Math.cos(a)*1.7);c.lookAt(mx,.5,mz);c.fov=44;c.updateProjectionMatrix()}}0@.1@f4@4
+G.lock=0;__kam=null;IL(3);M.H.silahSec(1);K.FO.ac();0@.5@f3@4
+K.FO.FT.n++;0@1.2@f5@4

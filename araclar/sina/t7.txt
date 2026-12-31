@@ -1,0 +1,4 @@
+window.K=__g.ek;0@@5
+(async()=>{const d=await import('./js/dil.js');window.D=d})();0@@3
+{__g.O.dil=1;const D2=window.D;let bad=[];const ok=D2.cev;window.R=ok}[__g.O.dil]
+['Safran’ı sev','Fıstık’ı sev','Boncuk’u sev','Vahanın üç su kapısını aç (2 / 3)','Gizli hazine 3 / 12 · Aile hatırası 2 / 12','Çömlek ×4','Fotoğraf modu: Eski film','Yeni silah: Sapan','Sapan sende yok','🔒 4 hazine','“Dikkatli ol canım.”','WASD yürü · Fare bak · Shift koş · E etkileş · C sessiz yürü · F taş at · M harita · H ipucu · Esc duraklat · Boşluk yana kaç · 1-4 silah · K fotoğraf','Fıstık bir koku aldı!'].map(R)

@@ -1,0 +1,8 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+K.EK.vaha=0;K.VA.basla();0@.3@
+IL(2)@.1@a1@3
+IL(25.5)@.1@a2@3
+IL(8)@.1@a3@3
+IL(9)@.1@a4@3
+IL(14)@.1@a5@3
+IL(4);__g.inp.keys.KeyD=0;M.cam.idle=0;M.cam.yaw=1.2@.1@a6@3

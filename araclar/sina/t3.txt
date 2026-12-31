@@ -1,0 +1,12 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;K.VA.basla();0@@8
+[G.mode,G.stage,G.vaha]
+IL(42);[G.mode,X.RD.z,X.RD.v]
+{const o=[];for(let i=0;i<100&&G.binek;i++){const r=X.RD;__g.inp.y=0;IL(1);if(i%8==0)o.push([r.z|0,r.gap|0,+r.v.toFixed(1)].join('/'))}[o.join(' '),G.binek,K.EK.vaha]}
+IL(2);[G.mode,G.stage,document.querySelector('#objt').textContent,M.player.pos]
+for(const k of X.KAPI){const it=M.ITEMS.filter(i=>i.t==='Çarkı çevir')[k.i];M.place(k.w.position.x+Math.sin(k.ry)*.8,k.w.position.z+Math.cos(k.ry)*.8,k.ry+3.14);const a=it.on();it.f();IL(6);let n=0;while(X.PS.n&&n++<60){__g.warS.hp=5;__g.warS.inv=3;for(const w of __g.night.L)if(w.st==='hunt'){w.hp=1;w.kal=0;__kill(w)}IL(.7)}window.OO=(window.OO||[]).concat([[a,k.on,n,G.fight]])}OO
+[document.querySelector('#objt').textContent];M.place(-2000,-795,3.14);M.player.pos.z=-835;IL(1);[K.VA.VH.faz,X.YL.st,G.fight]
+{const o={};let v=0;for(let i=0;i<900&&X.YL.st!=='oldu';i++){IL(.1);o[X.YL.st]=(o[X.YL.st]||0)+1;__g.warS.hp=5;if(X.YL.ac&&Math.random()<.12){const T=__g.targets();if(T.some(t=>t.yil)){M.H.ekVur({p:X.YL.h.clone(),dmg:1});v++}}}[o,v,X.YL.hp,G.lock]}
+IL(8);[G.mode]
+IL(46);[G.mode,K.EK.vbit,K.EK.vaha,G.vaha,G.stage]
+__g.begin(true);0@@4
+__g.finish();M.restore(2,[],[],{});IL(2);[G.mode,G.stage,M.player.pos,!!M.boy.eski,M.boy.noFeet]

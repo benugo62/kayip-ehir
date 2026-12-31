@@ -1,0 +1,12 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;K.EK.vaha=0;K.VA.basla();0@@8
+__g.O.dil=1;0
+IL(41);[G.mode,X.RD.z,X.RD.v]
+{const o=[];const en=[];window.BOT=(dt)=>{const r=X.RD;let hx=0;const t=K.VA.eng().filter(e=>!e.v&&e.z<r.z-1&&e.z>r.z-26).sort((a,b)=>b.z-a.z)[0];const ox=K.VA.yolX(r.z-10);let ax=ox-r.x;if(t){const d=t.x-r.x;if(Math.abs(d)<t.r+1.4)ax=(d>0?-1:1)*4}const kk=__g.inp.keys;kk.KeyD=ax>.5?1:0;kk.KeyA=ax<-.5?1:0};for(let i=0;i<3000&&G.binek;i++){BOT();__g.inp.keys.ShiftLeft=(X.RD.nef>.5||(__g.inp.keys.ShiftLeft&&X.RD.nef>.06))?1:0;const ri=__g.inp;const f=()=>{};__g.advance(1/30);if(i%240==0)o.push([X.RD.z|0,X.RD.gap|0,+X.RD.v.toFixed(1),+X.RD.nef.toFixed(1)].join('/'))}[o.join(' '),G.binek,K.EK.vaha,X.RD.say]}
+__g.inp.keys.KeyD=__g.inp.keys.KeyA=__g.inp.keys.ShiftLeft=0;IL(3);[G.mode,G.stage,K.EK.vaha,document.querySelector('#objt').textContent,M.player.pos,M.boy.eski]
+for(let ki=0;ki<3;ki++){const k=X.KAPI[ki];const it=M.ITEMS.filter(i=>i.ek&&i.t==='Çarkı çevir')[k.i];G.lock=0;M.place(k.w.position.x+Math.sin(k.ry)*.8,k.w.position.z+Math.cos(k.ry)*.8,k.ry+3.14);const a=it.on();it.f();IL(6);let n=0;while(X.PS.n&&n++<60){__g.warS.hp=5;__g.warS.inv=3;for(const w of __g.night.L)if(w.st==='hunt'){w.hp=1;w.kal=0;__kill(w)}IL(.7)}window.OO=(window.OO||[]).concat([[a,k.on,n,G.fight]])}OO
+IL(3);[document.querySelector('#objt').textContent,G.lock]
+M.place(-2000,-795,3.14);M.player.pos.z=-836;IL(1);[K.VA.VH.faz,X.YL.st,G.fight,M.player.pos]
+{const o={};let v=0,hs=0;for(let i=0;i<1500&&X.YL.st!=='oldu';i++){IL(.1);o[X.YL.st]=(o[X.YL.st]||0)+1;if(__g.warS.hp<4)hs++,__g.warS.hp=5;if(X.YL.ac&&i%9==0){const T=__g.targets();if(T.some(t=>t.yil)){M.H.ekVur({p:X.YL.h.clone(),dmg:1});v++}}}[o,v,hs,X.YL.hp,G.lock,document.querySelector('#toastt').textContent]}
+IL(8);[G.mode]
+IL(46);[G.mode,K.EK.vbit,K.EK.vaha,G.vaha,G.stage,!!M.boy.eski,!!M.boy.noFeet]
+['CEVSIZ',[...window.__cevsiz]]

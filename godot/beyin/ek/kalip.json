@@ -1,0 +1,77 @@
+[
+[
+"^(.+) · Boşluk yana kaç · 1-4 silah · K fotoğraf$",
+"{0} · Space dodge · 1-4 weapons · K photo",
+"yana kaç · 1-4"
+],
+[
+"^Aile hatırası (\\d+) / 12$",
+"Family keepsake {0} / 12",
+"Aile hatırası"
+],
+[
+"^Fotoğraf modu: (.+)$",
+"Photo mode: {0}",
+"Fotoğraf modu:"
+],
+[
+"^Gizli hazine (\\d+) / 12$",
+"Hidden treasure {0} / 12",
+"Gizli hazine"
+],
+[
+"^Yeni kıyafet: (.+)$",
+"New outfit: {0}",
+"Yeni kıyafet:"
+],
+[
+"^Yeni fener: (.+)$",
+"New lantern: {0}",
+"Yeni fener:"
+],
+[
+"^Yeni silah: (.+)$",
+"New weapon: {0}",
+"Yeni silah:"
+],
+[
+"^🔒 (\\d+) hazine$",
+"🔒 {0} treasures",
+"🔒"
+],
+[
+"^(.+) sende yok$",
+"You don't have the {0} yet",
+"sende yok"
+],
+[
+"^Şimdi (\\d+) tane var$",
+"You have {0} now",
+"tane var"
+],
+[
+"^(.+) artık en iyi dostun$",
+"{0} is your best friend now",
+"en iyi dostun"
+],
+[
+"^(.+) bir koku aldı!$",
+"{0} caught a scent!",
+"koku aldı"
+],
+[
+"^Dikkat et (.+)!$",
+"Watch out, {0}!",
+"Dikkat et "
+],
+[
+"^(.+)’[yY]?[ıiuü] sev$",
+"Pet {0}",
+" sev"
+],
+[
+"^Vahanın üç su kapısını aç \\((\\d+) / 3\\)$",
+"Open the oasis's three water gates ({0} / 3)",
+"su kapısını"
+]
+]

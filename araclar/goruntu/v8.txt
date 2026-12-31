@@ -1,0 +1,8 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+0@1.5@g1@4
+__g.begin(true);0@.3@
+__g.finish();M.restore(2,[],[],{});G.fadeT=0;__g.C.fx.fade=0;M.place(0,2,3.14);IL(1);K.TL.isimAc();0@.4@g2@4
+document.querySelector('#isimv').click();IL(.3);document.querySelector('#pause')&&(G.mode='pause',__g.ui.screen('pause'));0@.5@g3@4
+G.mode='play';__g.ui.screen('');__g.ui.hud(true);{const its=M.ITEMS.filter(i=>i.t==='Hatıraya bak'),p=its[1].p();M.place(p.x+.75,p.z+.1,-1.57);IL(1);its[1].f();IL(2.4);__kam=(c)=>{const q=M.player.pos;c.position.set(p.x+.5,q.y+1.35,p.z+1.7);c.lookAt(p.x+.3,q.y+.45,p.z);c.fov=52;c.updateProjectionMatrix()}}0@.1@g4@4
+G.lock=0;IL(6);__kam=null;{const o=[];__g.scene.traverse(q=>{if(q.isMesh&&q.geometry.type==='PlaneGeometry'&&q.geometry.parameters.heightSegments===10&&q.geometry.parameters.widthSegments===8)o.push(q)});const q=o[4].position,r=o[4].rotation.y;M.place(q.x+Math.sin(r)*2.5,q.z+Math.cos(r)*2.5,r+3.14);IL(.5);__kam=(c)=>{c.position.set(q.x+Math.sin(r+.5)*3.6,1.5,q.z+Math.cos(r+.5)*3.6);c.lookAt(q.x,2.1,q.z);c.fov=58;c.updateProjectionMatrix()}}0@.1@g5@4
+__kam=null;K.EK.haz=[0,1,2,3,4,5,6,7,8,9,10,11];M.place(0,2,3.14);IL(1);M.ITEMS.find(i=>i.t==='Hazineleri kuyuya bırak').f();IL(13)@.1@g6@4

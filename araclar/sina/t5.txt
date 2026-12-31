@@ -1,0 +1,3 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;K.EK.vaha=1;K.VA.basla();0@@8
+IL(1);[G.mode,G.lock,K.VA.VH,X.KAPI.length,M.ITEMS.filter(i=>i.t==='Çarkı çevir').length,M.ITEMS.filter(i=>i.t==='Çarkı çevir').map(i=>i.on())]
+{const k=X.KAPI[0];const it=M.ITEMS.filter(i=>i.t==='Çarkı çevir')[0];M.place(k.w.position.x+Math.sin(k.ry)*.8,k.w.position.z+Math.cos(k.ry)*.8,k.ry+3.14);it.f();const o=[];for(let i=0;i<8;i++){IL(1);o.push([k.on,G.lock,k.don,X.PS.n,G.mode].join('/'))}o.join(' ')}

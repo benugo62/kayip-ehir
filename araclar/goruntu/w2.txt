@@ -1,0 +1,4 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+__g.begin(true);0@.3@
+__g.finish();M.restore(2,[],[],{});G.fadeT=0;__g.C.fx.fade=0;M.place(0,2,3.14);IL(1);window.II=M.ITEMS.filter(i=>i.t==='Hatıraya bak');window.BK=(n)=>{const p=II[n].p();G.lock=0;M.place(p.x+1.1,p.z+.1,-1.57);IL(1);const y=M.player.pos.y;__kam=(c)=>{c.position.set(p.x+.35,y+.75,p.z+.85);c.lookAt(p.x,y+.2,p.z);c.fov=50;c.updateProjectionMatrix()}};BK(1);0@.1@a1@4
+{const p=M.ITEMS.find(i=>i.t==='Çömlekleri al').p();G.lock=0;M.place(p.x+1.2,p.z,-1.57);IL(1);const y=M.player.pos.y;__kam=(c)=>{c.position.set(p.x+.6,y+.8,p.z+1.0);c.lookAt(p.x,y+.12,p.z);c.fov=50;c.updateProjectionMatrix()}}0@.1@a2@4

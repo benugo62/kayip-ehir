@@ -1,0 +1,4 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};__g.begin(true);0@@5
+__g.finish();M.restore(2,[],[],{});G.fadeT=0;__g.C.fx.fade=0;M.place(1,-20,3.14);__g.fox.on=true;__g.fox.vis=1;IL(14);0
+window.w=__g.night.L[0];window.w2=__g.night.L[1];G.fight=1;w.spawn(1,-28);w2.spawn(3,-28);IL(2.5);[w.st,w2.st,w.tur,w2.tur,__g.night.hunt,G.mode,G.dev,G.stage,__g.fox.vis,M.player.pos.y]
+{const o=[];for(let i=0;i<14;i++){__g.warS.hp=5;__g.warS.inv=9;for(const q of [w,w2])if(q.st!='off'&&q.st!='melt'){q.st='hunt';q.al=1.3}IL(.5);o.push([w.st,w.oyT|0,w2.oyT|0,__g.night.hunt,G.lock].join('/'))}o.join(' ')}

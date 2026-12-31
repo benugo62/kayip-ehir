@@ -1,0 +1,1 @@
+globalThis.__t0 = Date.now(); process.on('unhandledRejection', (e) => console.error('RED', e?.stack || e)); process.on('uncaughtException', (e) => { console.error('HATA', e?.stack || e); }); console.warn = () => { }; await import('./kopru.mjs');

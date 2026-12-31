@@ -1,0 +1,10 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+K.EK.vaha=1;K.VA.basla();0@.3@
+IL(1.5)@.1@b1@3
+M.place(-1996,-770,3.0);IL(1)@.1@b2@3
+{const k=X.KAPI[1];G.lock=0;M.place(k.w.position.x+Math.sin(k.ry)*.8,k.w.position.z+Math.cos(k.ry)*.8,k.ry+3.14);M.ITEMS.filter(i=>i.ek&&i.t==='Çarkı çevir')[1].f();M.cam.yaw=k.ry+1.1;IL(2.2)}@.1@b3@3
+IL(9);__g.warS.hp=5@.1@b4@3
+M.H.ekSifirla();G.fight=0;K.EK.vaha=2;K.VA.basla();0@.3@
+IL(3.4)@.1@b5@3
+__g.warS.inv=99;G.lookAt=null;for(let i=0;i<300&&!(X.YL.st==='cik'&&X.YL.t>1.8);i++){__g.warS.inv=9;IL(.1)};M.cam.yaw=Math.atan2(M.player.pos.x-X.YL.x,M.player.pos.z-X.YL.z);M.cam.pitch=-.12;IL(.3)@.1@b6@3
+for(let i=0;i<500&&!(X.YL.st==='atla'&&X.YL.t>.75);i++){__g.warS.inv=9;IL(.05)};M.cam.yaw=Math.atan2(M.player.pos.x-X.YL.h.x,M.player.pos.z-X.YL.h.z);__g.advance(.01)@.1@b7@3

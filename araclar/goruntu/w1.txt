@@ -1,0 +1,10 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+__g.begin(true);0@.3@
+__g.finish();M.restore(2,[],[],{});G.fadeT=0;__g.C.fx.fade=0;M.place(0,2,3.14);IL(1);window.II=M.ITEMS.filter(i=>i.t==='Hatıraya bak');window.BK=(n)=>{const p=II[n].p();G.lock=0;M.place(p.x+1.1,p.z+.1,-1.57);IL(1);const y=M.player.pos.y;__kam=(c)=>{c.position.set(p.x+.35,y+.75,p.z+.85);c.lookAt(p.x,y+.2,p.z);c.fov=50;c.updateProjectionMatrix()}};BK(1);0@.1@a1@4
+BK(3);0@.1@a2@4
+BK(6);0@.1@a3@4
+BK(9);0@.1@a4@4
+{const E2=[];__g.C.scene.traverse(q=>{const p=q.geometry?.parameters;if(q.isMesh&&p&&p.heightSegments===10&&p.widthSegments===8&&p.width<1)E2.push(q)});let b=null;for(const q of E2)for(const s of [0,3.14159]){const r=q.rotation.y+s,x=q.position.x+Math.sin(r)*3.4,z=q.position.z+Math.cos(r)*3.4;let ok=1;for(let k=0;k<=1;k+=.1)if(!__g.nav.free(q.position.x+(x-q.position.x)*k,q.position.z+(z-q.position.z)*k))ok=0;if(ok&&!b)b=[q,r,x,z]}const [q,r,x,z]=b;G.lock=0;M.place(x,z,r+3.14);IL(1);__kam=(c)=>{c.position.set(x,1.5,z);c.lookAt(q.position.x,2.2,q.position.z);c.fov=62;c.updateProjectionMatrix()}}0@.1@a5@4
+__kam=null;M.place(0,2,3.14);IL(1)@.1@
+!+Escape@.1@
+!-Escape@.6@a6

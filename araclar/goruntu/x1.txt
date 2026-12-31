@@ -1,0 +1,11 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+K.EK.vaha=0;K.VA.basla();0@.3@
+IL(26.5)@.1@a1@3
+IL(5.5)@.1@a2@3
+IL(11);{const r=X.DV.r.position;__kam=(c)=>{const p=X.DV.r.position;c.position.set(p.x+2.6,p.y+2.3,p.z-2.6);c.lookAt(p.x,p.y+1.8,p.z-.2);c.fov=48;c.updateProjectionMatrix()}}0@.1@a3@3
+__kam=null;K.VA.birak();K.EK.vaha=2;K.VA.basla();0@.3@
+IL(8);__g.warS.inv=99;X.bitir();IL(4.5)@.1@a4@3
+IL(9.5)@.1@a5@3
+IL(9)@.1@a6@3
+IL(11)@.1@a7@3
+IL(10)@.1@a8@3

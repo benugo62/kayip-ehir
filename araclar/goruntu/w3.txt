@@ -1,0 +1,8 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;0@.1@
+__g.begin(true);0@.3@
+__g.finish();M.restore(2,[],[],{});G.fadeT=0;__g.C.fx.fade=0;K.EK.sil=[1,1,1,1];K.EK.com=4;M.place(0,2,3.14);M.H.silahSec(3);IL(1.5);window.KM=(dx,y,dz,ly,f)=>{__kam=(c)=>{const p=M.player.pos;c.position.set(p.x+dx,y,p.z+dz);c.lookAt(p.x,ly,p.z);c.fov=f;c.updateProjectionMatrix()}};KM(1.4,1.4,-2.2,.95,42);0@.1@m0@4
+__kam=null;M.place(0,2,3.14);{const h=K.CN.hepsi;let i=0;for(const b of h.KUS)if(i<9){b.st='yer';b.kat=1;b.t=0;b.e=9;b.is=i==4?.2:.5;b.x=1.5+(i%3)*.38;b.z=-1.2-(i/3|0)*.45;b.y=.0;b.yw=i*.9;i++}IL(.12);const q=h.KUS[4];for(let k=0;k<9;k++)h.KUS[k].y=__g.world?.floorAt?.(1.8,-1.6,.5)??0;__kam=(c)=>{c.position.set(q.x+.5,q.y+.55,q.z+1.35);c.lookAt(q.x,q.y+.1,q.z);c.fov=42;c.updateProjectionMatrix()}}0@.1@m1@4
+K.EK.vaha=2;K.VA.basla();0@.3@
+IL(3);__g.warS.inv=99;G.lookAt=null;for(let i=0;i<300&&!(X.YL.st==='cik'&&X.YL.t>1.6);i++){__g.warS.inv=9;IL(.1)};M.player.pos.x=X.YL.x+3;M.player.pos.z=X.YL.z+11;IL(.5);{const h=X.YL.h;__kam=(c)=>{c.position.set(X.YL.x+7,2.2,X.YL.z+15);c.lookAt(h.x,h.y-3.2,h.z);c.fov=52;c.updateProjectionMatrix()}}0@.1@m3@4
+{const h=X.YL.h,f=X.YL.f;__kam=(c)=>{c.position.set(h.x+f.x*5+3.2,h.y-.6,h.z+f.z*5);c.lookAt(h.x+f.x*.6,h.y-.1,h.z+f.z*.6);c.fov=40;c.updateProjectionMatrix()}}0@.1@m2@4
+K.EK.vaha=0;__kam=null;0@.1@
