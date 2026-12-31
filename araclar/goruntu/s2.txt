@@ -1,0 +1,2 @@
+(0,eval)(process.getBuiltinModule('fs').readFileSync('/home/user/kayip-ehir/araclar/goruntu/std3.js','utf8'));0@.3@
+BAS();G.lamp=false;M.place(-3,-26,3.14);IL(3);0@.1@d1@20

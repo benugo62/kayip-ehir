@@ -68,6 +68,7 @@ func ayarla(o: Dictionary) -> void:
 const KAD := [[0, .5], [0, .59], [1, .59], [1, .67], [1, .77], [2, .77], [2, 1.0], [3, 1.0]]
 ## elle seçilen kalitede önce çözünürlük biraz iner, yetmezse efektler de iner
 func merd(q: int) -> Array:
+	if q > 3: return [[4, 1.0], [4, .77], [4, .67], [4, .59], [3, .67], [2, .67], [1, .67], [0, .5]]
 	var L := [[q, 1.0], [q, .77], [q, .67]]; for i in range(q - 1, -1, -1): L.append([i, .67])
 	L.append([0, .5]); return L
 var sev := 5; var olS := 0; var gms := 0.0; var cms := 0.0; var bekS := 3.0; var yukT := 0; var kq := [2, 1.0]
@@ -132,7 +133,7 @@ func akis(dt: float) -> void:
 		if qA < 0 and sev < 7: sev += 1; kaydetA("k3", sev); kur()
 		elif qA >= 0 and olS > 0: olS -= 1; kur()
 func sayac() -> String:
-	var w := Vector2(get_window().size) * float(kq[1]); return "%d FPS  |  %s  |  %s  |  %d×%d → %d×%d  |  GPU %.1f ms  CPU %.1f ms  %s %.1f ms" % [Engine.get_frames_per_second(), RenderingServer.get_video_adapter_name(), [ara.ce("Hızlı", "Fast"), ara.ce("Orta", "Medium"), ara.ce("Yüksek", "High"), "Ultra"][kq[0]], int(w.x), int(w.y), get_window().size.x, get_window().size.y, gms, cms, ara.ce("Oyun", "Game"), float(bs[0]) + float(bs[1])]
+	var w := Vector2(get_window().size) * float(kq[1]); return "%d FPS  |  %s  |  %s  |  %d×%d → %d×%d  |  GPU %.1f ms  CPU %.1f ms  %s %.1f ms" % [Engine.get_frames_per_second(), RenderingServer.get_video_adapter_name(), [ara.ce("Hızlı", "Fast"), ara.ce("Orta", "Medium"), ara.ce("Yüksek", "High"), "Ultra", ara.ce("Sinema", "Cinema")][kq[0]], int(w.x), int(w.y), get_window().size.x, get_window().size.y, gms, cms, ara.ce("Oyun", "Game"), float(bs[0]) + float(bs[1])]
 const KOD := {KEY_SPACE: "Space", KEY_ENTER: "Enter", KEY_KP_ENTER: "Enter", KEY_ESCAPE: "Escape", KEY_TAB: "Tab", KEY_UP: "ArrowUp", KEY_DOWN: "ArrowDown", KEY_LEFT: "ArrowLeft", KEY_RIGHT: "ArrowRight", KEY_BACKSPACE: "Backspace", KEY_COMMA: "Comma", KEY_PERIOD: "Period", KEY_MINUS: "Minus", KEY_EQUAL: "Equal", KEY_SEMICOLON: "Semicolon", KEY_SLASH: "Slash", KEY_BACKSLASH: "Backslash", KEY_BRACKETLEFT: "BracketLeft", KEY_BRACKETRIGHT: "BracketRight", KEY_APOSTROPHE: "Quote", KEY_QUOTELEFT: "Backquote"}
 func kod(e: InputEventKey) -> String:
 	var k := e.physical_keycode; if k == 0: k = e.keycode

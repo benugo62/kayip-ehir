@@ -16,3 +16,6 @@ godot/beyin/index.html
 godot/beyin/kayit/
 godot/beyin/veri/assets/*
 !godot/beyin/veri/assets/ek/
+
+# 4K kaplamalar: araclar/kaplama ile yeniden üretilir
+godot/doku4/

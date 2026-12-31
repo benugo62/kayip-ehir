@@ -30,6 +30,8 @@ Boşluk ya da sağ tık yana kaç, 1 2 3 4 ya da fare tekerleği silah değişti
 YENİ
 Kayıp Vaha: ana menüdeki yeni bölüm. Devede A D yön verir, Shift hızlandırır.
 Fotoğraf modu: K tuşu. Fotoğraflar Resimler klasöründe "Kayıp Şehir" klasörüne kaydedilir.
+Atkı: Meydandaki kırmızı atkıyı alınca Amari onu takar.
+Sinema: Ayarlar, Görüntü kalitesi. 4K kaplamalar; çok güçlü ekran kartı ister.
 Dolap: Esc ile duraklat, bulduğun kıyafetleri ve fenerleri oradan seç.
 Tilki: yanında dur, E ile ona isim ver ve onu sev.
 

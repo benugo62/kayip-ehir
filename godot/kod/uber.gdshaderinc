@@ -1,4 +1,5 @@
-global uniform float uTime; global uniform float uWind; global uniform float uWet; global uniform float uKar; global uniform float uUnder; global uniform vec4 uEc; global uniform float uEk; global uniform vec3 uPl; global uniform float uRat; global uniform float uTurn;
+#include "res://kod/gi.gdshaderinc"
+global uniform vec3 uRuz; global uniform float uTime; global uniform float uWind; global uniform float uWet; global uniform float uKar; global uniform float uUnder; global uniform vec4 uEc; global uniform float uEk; global uniform vec3 uPl; global uniform float uRat; global uniform float uTurn;
 uniform vec3 boya=vec3(1.0); uniform float op=1.0; uniform vec3 emis=vec3(0.0); uniform float puruz=0.8; uniform float metal=0.0; uniform float kes=0.0; uniform vec2 nsc=vec2(1.0); uniform vec4 RO=vec4(1.0,1.0,0.0,0.0); uniform float FL=0.0; uniform vec4 RN=vec4(1.0,1.0,0.0,0.0); uniform float FN=0.0;
 uniform sampler2D tMap:source_color,repeat_enable,filter_linear_mipmap_anisotropic; uniform sampler2D tNor:repeat_enable,filter_linear_mipmap_anisotropic; uniform sampler2D tRuz:repeat_enable,filter_linear_mipmap; uniform sampler2D tAlfa:repeat_enable,filter_linear_mipmap; uniform sampler2D tEm:source_color,repeat_enable,filter_linear_mipmap; uniform sampler2D gn:repeat_enable,filter_linear_mipmap;
 #ifdef TEN

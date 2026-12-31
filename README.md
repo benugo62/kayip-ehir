@@ -14,6 +14,8 @@
 2. `python3 hazirla.py` (`web/` kaynağından `js/`, `vendor/`, `index.html` ve `veri/` dosyalarını üretir)
 3. `godot/` klasörünü Godot 4.8 ile aç. Godot ilk açılışta görselleri ve sesleri kendisi içe aktarır.
 
+4K kaplamalar (`godot/doku4/`) depoda yok; `araclar/kaplama/` betikleri Poly Haven asıllarından yeniden üretir. Yoksa oyun 2K kaplamalarla çalışır.
+
 `araclar/` içindeki betikler hazırlandıkları bilgisayarın geçici klasör yollarını kullanır; başka yerde çalıştırmadan önce baştaki `S=` yolunu değiştir.
 
 Kullanılan açık kaynaklar ve lisansları: `LISANSLAR.txt`.

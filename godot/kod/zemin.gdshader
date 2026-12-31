@@ -1,5 +1,6 @@
 shader_type spatial;
 #include "ortak.gdshaderinc"
+#include "gi.gdshaderinc"
 uniform sampler2D kc:source_color,filter_linear_mipmap_anisotropic,repeat_enable; uniform sampler2D ky:filter_linear_mipmap_anisotropic,repeat_enable; uniform sampler2D tc:source_color,filter_linear_mipmap_anisotropic,repeat_enable; uniform sampler2D ty:filter_linear_mipmap_anisotropic,repeat_enable; uniform sampler2D gn:filter_linear_mipmap,repeat_enable; uniform int adim=14;
 vec2 rip(vec2 p,float t){ vec2 s=vec2(0.0); for(int L=0;L<2;L++){ vec2 i=floor(p),f=fract(p); float a=fract(sin(dot(i,vec2(12.98,78.23)))*43758.5),b=fract(a*91.7); float k=t*(0.7+0.5*b)+a,c=floor(k),r=k-c; vec2 o=0.25+0.5*vec2(fract(sin(c*7.1+a*50.0)*4375.0),fract(sin(c*3.7+b*90.0)*7531.0)); vec2 d=f-o; float l=length(d); float R=r*0.46; s+=d/max(l,0.01)*sin((l-R)*62.0)*smoothstep(0.055,0.0,abs(l-R))*(1.0-r)*step(l,0.47); p=p*1.7+13.7; } return s; }
 void vertex(){ vc=CUSTOM0; ek=CUSTOM1;  wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; wn=NORMAL; }
@@ -10,4 +11,5 @@ void fragment(){
  vec4 CP=textureGrad(tc,w*f*0.3,gx*0.3,gy*0.3),YP=textureGrad(ty,w*f*0.3,gx*0.3,gy*0.3),CS=textureGrad(kc,w*f*0.33,gx*0.33,gy*0.33),YS=textureGrad(ky,w*f*0.33,gx*0.33,gy*0.33); gP*=smoothstep(0.10,0.34,YP.b+gP*0.25-(1.0-gP)*0.4); float t=texture(gn,mat2(vec2(0.83,0.56),vec2(-0.56,0.83))*wp.xz*2.43).a-0.5; float gN=smoothstep(7.0,1.4,vd);
  vec3 B=CP.rgb*vec3(1.05,0.93,0.78)*mix(1.0,YP.a*YP.a,0.9)*(0.72+0.38*YP.b)*(1.0+t*0.38*gN),A=CS.rgb*vec3(1.12,0.98,0.82)*mix(1.0,YS.a,0.6); A=mix(A,vec3(0.60,0.425,0.25),0.42+0.3*gS); A*=(0.80+0.42*n2.r)*(0.92+0.16*n1.b)*(1.0+t*0.62*gN);
  vec3 K=mix(A,B*(0.7+0.5*n2.b),gP); float R=mix(0.97,CP.a,gP),gW=0.0,gQ=0.0; if(uWet>0.0){ float ct=smoothstep(0.12,0.5,vP); gW=uWet*ct*smoothstep(1.2,0.35,abs(wp.y)); float pn=n1.g*0.55+n2.r*0.40+n3.g*0.10-YP.b*0.16*gP; gQ=smoothstep(0.43,0.52,pn+(uWet-1.0)*0.22)*gW; K*=mix(1.0,0.42,gW); K=mix(K,K*vec3(0.55,0.58,0.62),gQ); R=mix(R,mix(0.42,0.04,gQ),gW); } if(uKar>0.0){ K=mix(K,vec3(0.80,0.85,0.93),uKar*0.93*smoothstep(0.42,0.82,wn.y)); R=mix(R,0.92,uKar); } ALBEDO=K; ROUGHNESS=R; SPECULAR=mix(0.35,0.55,gW); vec2 m=(textureLod(ky,wp.zx*vec2(0.105,-0.13)+0.3,2.0).xy*2.0-1.0)*(0.25+0.7*gS)+(YS.xy*2.0-1.0)*0.32+(texture(ky,wp.xz*f*0.62).xy*2.0-1.0)*(0.3+0.75*gS); m=mix(m,(YP.xy*2.0-1.0)*1.7,gP); if(gW>0.0){ m*=mix(1.0,0.55,gW); m=mix(m,vec2(0.0),gQ); if(uRain>0.0) m+=rip(wp.xz*3.1,uTime)*uRain*smoothstep(11.0,3.0,vd)*mix(0.10,0.34,gQ)*gW; } NORMAL=normalize(NORMAL+(VIEW_MATRIX*vec4(m.x,0.0,m.y,0.0)).xyz);
+ GI_UYGULA(wp)
 }

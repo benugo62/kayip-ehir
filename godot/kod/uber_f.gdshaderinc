@@ -24,7 +24,7 @@ if(!FRONT_FACING) K*=0.40;
 #ifdef TEN
 vec3 yf=(bp-uYc)/uYs; float on=smoothstep(-0.1,0.5,yf.z+0.4); float du=smoothstep(0.62,0.40,length(vec2(yf.x*0.92,(yf.y+1.32)*1.75)))*on; float yk=smoothstep(3.4,0.6,vd);
 { float l=dot(K,vec3(0.3,0.5,0.2)); K=mix(vec3(l),K,0.80)*vec3(0.80,0.84,0.92); K*=mix(vec3(1.0),vec3(1.14,0.80,0.80),du*0.75); float ya=smoothstep(0.52,0.20,length(vec2(abs(yf.x)-0.62,yf.y+0.62)))*on; K*=mix(vec3(1.0),vec3(1.16,0.90,0.86),ya*(0.30+0.65*uKz));
-vec3 g0=pow(abs(normalize(cross(dFdx(bp),dFdy(bp)))),vec3(5.0)); g0/=g0.x+g0.y+g0.z; vec4 g=texture(gn,bp.zy*7.0)*g0.x+texture(gn,bp.xz*7.0)*g0.y+texture(gn,bp.xy*7.0)*g0.z,g2=texture(gn,bp.zy*24.0)*g0.x+texture(gn,bp.xz*24.0)*g0.y+texture(gn,bp.xy*24.0)*g0.z; K*=0.90+0.20*g.r; K*=0.95+0.10*g2.g; float yag=smoothstep(1.1,0.2,length(vec2(yf.x*1.5,max(yf.y-0.3,0.0)*0.9)))*smoothstep(-1.15,-0.5,yf.y)*on; pz=mix(0.60,0.50,yag)*(0.86+0.28*g2.r); pz=mix(pz,0.36,du*0.7); SPECULAR=0.35; tDu=du; tEar=smoothstep(1.24,1.37,abs(yf.x))*smoothstep(-1.0,-0.75,yf.y)*smoothstep(0.45,0.15,yf.y)*smoothstep(-1.2,-1.42,yf.z)*step(-2.6,yf.z); }
+vec3 g0=pow(abs(normalize(cross(dFdx(bp),dFdy(bp)))),vec3(5.0)); g0/=g0.x+g0.y+g0.z; vec4 g=texture(gn,bp.zy*7.0)*g0.x+texture(gn,bp.xz*7.0)*g0.y+texture(gn,bp.xy*7.0)*g0.z,g2=texture(gn,bp.zy*24.0)*g0.x+texture(gn,bp.xz*24.0)*g0.y+texture(gn,bp.xy*24.0)*g0.z; K*=0.90+0.20*g.r; K*=0.95+0.10*g2.g; float yag=smoothstep(1.1,0.2,length(vec2(yf.x*1.5,max(yf.y-0.3,0.0)*0.9)))*smoothstep(-1.15,-0.5,yf.y)*on; pz=mix(0.60,0.50,yag)*(0.86+0.28*g2.r); pz=mix(pz,0.36,du*0.7); { /* ter: önce parlak bir ince kat, sonra boncuk boncuk */ float dm=smoothstep(0.60,0.72,g2.b*0.6+g2.g*0.4)*uTer*yk*(1.0-du); pz=mix(pz*(1.0-0.30*uTer),0.13,dm*0.85); } SPECULAR=0.35; tDu=du; tEar=smoothstep(1.24,1.37,abs(yf.x))*smoothstep(-1.0,-0.75,yf.y)*smoothstep(0.45,0.15,yf.y)*smoothstep(-1.2,-1.42,yf.z)*step(-2.6,yf.z); }
 #endif
 #ifdef GOZ
 { float y=(bp.y-uEy.x)/uEy.y; float g=smoothstep(0.66,0.05,y)*0.66+0.34; g*=smoothstep(-0.70,-0.30,y)*0.25+0.75; float l=dot(K,vec3(0.33)); float ak=smoothstep(0.10,0.34,l); vec2 c0=vec2(0.709,0.299),c1=vec2(0.291,0.709); vec2 iq=w-(distance(w,c0)<distance(w,c1)?c0:c1); float ir=length(iq)/0.1155,ia=atan(iq.y,iq.x); float fi=texture(gn,vec2(ia*0.95,ir*0.10)).r*0.6+texture(gn,vec2(ia*2.6+0.3,ir*0.22)).g*0.4; float pb=smoothstep(0.31,0.37,ir); vec3 iris=mix(vec3(0.075,0.034,0.013),vec3(0.21,0.105,0.040),smoothstep(0.72,0.36,ir)*0.55+(fi-0.4)*0.9); iris=max(iris,vec3(0.02,0.01,0.005))*pb*(1.0-0.85*smoothstep(0.80,1.0,ir)); iris*=0.75+0.9*smoothstep(0.2,-0.9,y)*pb; iris*=vec3(0.30,0.26,0.26); K=mix(iris,K*vec3(0.80,0.74,0.70)*0.62,ak)*g; pz=0.12; SPECULAR=0.30; AO=g; AO_LIGHT_AFFECT=0.5; }
@@ -55,7 +55,7 @@ N=normalize(egim(NORMAL,VERTEX,UV*RN.xy)*m); }
 if(yk>0.01){ vec3 q=bp*210.0; float e=0.35; 
 
 #define GZ(p) (nsk((p)*5.4)*0.6+nsk((p)*11.0+7.0)*0.4)
-float h0=GZ(q); vec3 dx=dFdx(VERTEX),dy=dFdy(VERTEX); float hx=dFdx(h0),hy=dFdy(h0); vec3 r1=cross(dy,N),r2=cross(N,dx); float dt=dot(dx,r1); vec3 gr=sign(dt)*(hx*r1+hy*r2)*0.00013*yk*(1.0-du*0.6); N=normalize(abs(dt)*N-clamp(gr,-abs(dt)*0.7,abs(dt)*0.7)); }
+float h0=GZ(q); vec3 dx=dFdx(VERTEX),dy=dFdy(VERTEX); float hx=dFdx(h0),hy=dFdy(h0); vec3 r1=cross(dy,N),r2=cross(N,dx); float dt=dot(dx,r1); vec3 gr=sign(dt)*(hx*r1+hy*r2)*0.00009*yk*(1.0-du*0.6)*smoothstep(0.10,0.45,abs(dot(N,normalize(VERTEX)))); N=normalize(abs(dt)*N-clamp(gr,-abs(dt)*0.7,abs(dt)*0.7)); }
 #endif
 #ifdef KUMAS
 if(kf>0.01){ float e=1.0/900.0; vec2 q=UV*uKt; float hx=dot(texture(tKu,q+vec2(e,0.0)).rgb,uKc)-kh,hy=dot(texture(tKu,q+vec2(0.0,e)).rgb,uKc)-kh; mat3 t=egim(NORMAL,VERTEX,UV); N=normalize(N-(t[0]*hx+t[1]*hy)*uKs*kf*1.9); }
@@ -100,12 +100,15 @@ if(A<kes) discard;
 ALBEDO=K+EM*0.0;
 #else
 #ifdef KUMAS
-RIM=0.12; RIM_TINT=0.75;
+RIM=0.0;
 #endif
 #ifdef GOZ
 { vec3 r=reflect(-V,N); float sp=pow(max(dot(r,normalize(vec3(-0.30,0.38,0.87))),0.0),90.0); EM+=vec3(1.0,0.97,0.92)*smoothstep(0.30,0.70,sp)*0.8; }
 #endif
 ALBEDO=K; ROUGHNESS=clamp(pz,0.04,1.0); METALLIC=mt; EMISSION=EM; NORMAL=N;
+#ifndef RUH
+GI_UYGULA(wp)
+#endif
 #endif
 #ifdef SAYDAM
 ALPHA=clamp(A,0.0,1.0);

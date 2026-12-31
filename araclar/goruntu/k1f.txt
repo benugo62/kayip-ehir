@@ -1,0 +1,6 @@
+(0,eval)(process.getBuiltinModule('fs').readFileSync('/home/user/kayip-ehir/araclar/goruntu/std3.js','utf8'));0@.3@
+IL(30)@.1@m1@3
+IL(22)@.1@m2@3
+BAS();K.EK.vaha=0;K.VA.basla();0@.5@
+IL(4)@.1@m3@3
+IL(39);{__kam=(c)=>{const p=K.VA.dbgV.DV.r.position;c.position.set(p.x+2.4,p.y+2.3,p.z-2.2);c.lookAt(p.x,p.y+1.75,p.z+.2);c.fov=46;c.updateProjectionMatrix()}}0@.1@m4@3

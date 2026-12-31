@@ -5,13 +5,19 @@ var kam: Camera3D; var ort: Environment; var gunes: DirectionalLight3D; var gokM
 const AYNA := {"plaster": 1, "worn": 1, "stone": 1, "rubble": 1, "block": 1, "sand": 1, "pave": 1, "wood": 1, "planks": 1, "gate": 1, "rock": 1, "floor": 1, "palm": 1, "sur": 1, "reed": 1}
 
 func _ready() -> void:
-	var im := Image.create(4, 4, false, Image.FORMAT_RGBA8); im.fill(Color.WHITE); bos = ImageTexture.create_from_image(im); gur = load("res://doku/gurultu.png")
+	var im := Image.create(4, 4, false, Image.FORMAT_RGBA8); im.fill(Color.WHITE); bos = ImageTexture.create_from_image(im); gur = load("res://doku/gurultu.png"); hacimKur()
 	kam = Camera3D.new(); kam.near = .05; kam.far = 1400.0; add_child(kam); kam.make_current(); kat = CameraAttributesPractical.new(); kam.attributes = kat
 	gunes = DirectionalLight3D.new(); add_child(gunes); gunes.shadow_enabled = true; gunes.directional_shadow_max_distance = 130.0; gunes.directional_shadow_split_1 = .05; gunes.directional_shadow_split_2 = .15; gunes.directional_shadow_split_3 = .42; gunes.directional_shadow_blend_splits = true; gunes.shadow_normal_bias = 1.1; gunes.shadow_bias = .035; gunes.light_angular_distance = .55; gunes.directional_shadow_fade_start = .9
 	ort = Environment.new(); gokM = ShaderMaterial.new(); gokM.shader = load("res://kod/gok.gdshader"); var s := Sky.new(); s.sky_material = gokM; s.radiance_size = Sky.RADIANCE_SIZE_128; s.process_mode = Sky.PROCESS_MODE_INCREMENTAL; ort.sky = s; ort.background_mode = Environment.BG_SKY; ort.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; ort.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	ort.tonemap_mode = Environment.TONE_MAPPER_AGX; ort.ssao_radius = 1.0; ort.ssao_intensity = 2.0; ort.ssao_power = 1.4; ort.glow_enabled = true; ort.glow_intensity = .55; ort.glow_bloom = .03; ort.glow_hdr_threshold = 1.15; ort.fog_enabled = true; ort.fog_sky_affect = 0.0; ort.volumetric_fog_length = 64.0; ort.volumetric_fog_sky_affect = 0.0; ort.volumetric_fog_anisotropy = .6; ort.volumetric_fog_ambient_inject = .2; ort.ssr_max_steps = 56; ort.ssr_fade_in = .12; ort.ssr_fade_out = 2.0; ort.adjustment_enabled = true
 	var w := WorldEnvironment.new(); w.environment = ort; add_child(w)
 
+## ışık haritası: 174 x 98 x 32 hücre
+func hacimKur() -> void:
+	var im: Image = load("res://isik/hacim.png").get_image(); if im.is_compressed(): im.decompress()
+	im.convert(Image.FORMAT_RGBA8); var L: Array[Image] = []; for i in 32: L.append(im.get_region(Rect2i(0, i * 98, 174, 98)))
+	hac = ImageTexture3D.new(); hac.create(Image.FORMAT_RGBA8, 174, 98, 32, false, L); RS.global_shader_parameter_add("uHac", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER3D, hac)
+var hac: ImageTexture3D
 func kureler(d: Dictionary) -> void:
 	for k in d:
 		var t = d[k]; if t == null: continue
@@ -36,11 +42,11 @@ func dokuKoy(h: Dictionary, b: PackedByteArray, o: int) -> void:
 		elif s in ["c.webp", "n.webp", "r.webp"]: y = "esya_" + s
 		elif s == "ripple_n": y = "ripple_n.webp"
 		else: y = s
-		if y != "" and ResourceLoader.exists("res://doku/" + y): t.t = load("res://doku/" + y)
+		if y != "" and ResourceLoader.exists("res://doku/" + y): t.t = load("res://doku/" + y); t.ad = y if y.begins_with("esya_") else ""
 		else: t.t = bos; if s != "": print("DOKU YOK ", s)
 	dokular[int(h.i)] = t
 func resim(h: Dictionary, b: PackedByteArray, o: int) -> ImageTexture:
-	var im := Image.create_from_data(int(h.g), int(h.y), false, Image.FORMAT_RGBA8, b.slice(o + int(h.p.d[0]), o + int(h.p.d[0]) + int(h.p.d[1]))); if im.get_width() <= 1024 and im.get_width() > 8: im.generate_mipmaps()
+	var im := Image.create_from_data(int(h.g), int(h.y), false, Image.FORMAT_RGBA8, b.slice(o + int(h.p.d[0]), o + int(h.p.d[0]) + int(h.p.d[1]))); if im.get_width() <= 2048 and im.get_width() > 8: im.generate_mipmaps()
 	return ImageTexture.create_from_image(im)
 func dokuYeni(h: Dictionary, b: PackedByteArray, o: int) -> void:
 	var t = dokular.get(int(h.i)); if t == null: return
@@ -88,6 +94,8 @@ func mat(i: int, tur: int, g: Dictionary) -> ShaderMaterial:
 	if k.begins_with("ground"): m.shader = load("res://kod/zemin.gdshader"); ikili(m, "kc", "ky", "sand"); ikili(m, "tc", "ty", "pave"); m.set_shader_parameter("gn", gur); return m
 	if k.begins_with("sac"): m.shader = load("res://kod/sac.gdshader"); m.set_shader_parameter("c", dk(h.map)); for q in ["uSc", "uSk", "uKr"]: m.set_shader_parameter(q, u[q])
 	if k.begins_with("sac"): return m
+	if k.begins_with("atki"): m.shader = load("res://kod/atki.gdshader"); m.set_shader_parameter("gn", gur); uygula(m, u); return m
+	if k.begins_with("lule"): m.shader = load("res://kod/lule%s.gdshader" % k.substr(4, 1)); uygula(m, u); return m
 	var D: Array = []; var ek := ""; var mod: Array = ["diffuse_burley"]; var say := bool(h.tr) or float(h.op) < .999
 	if d: D.append("DERI")
 	if on: D.append("ORNEK")
@@ -103,8 +111,8 @@ func mat(i: int, tur: int, g: Dictionary) -> ShaderMaterial:
 	elif it and d: D.append("IT"); ek += "uniform float itK=0.0; uniform vec4 itA[4]; uniform vec4 itE[4]; uniform vec3 itY=vec3(0.0,-1.0,0.0); uniform float itM=0.05;\n"
 	if ha and not "HALKA" in D: D.append("HALKA"); D.erase("IT"); ek += "uniform mat4 haM; uniform float haY=0.0;\n"
 	if k.begins_with("kumas") and k.ends_with("renk"): D.append("BOYALI")
-	if k.begins_with("kumas"): D.append("KUMAS"); ek += "uniform sampler2D tKu:repeat_enable,filter_linear_mipmap_anisotropic; uniform vec3 uKc=vec3(1.0,0.0,0.0); uniform float uKt=10.0; uniform float uKs=0.5; uniform vec3 uKr=vec3(1.0); uniform float uKk=0.0;\n"
-	elif k.begins_with("ten"): D.append("TEN"); ek += "uniform vec3 uYc; uniform float uYs=0.06; uniform float uKz=0.0;\n"
+	if k.begins_with("kumas"): D.append("KUMAS"); ek += "uniform sampler2D tKu:repeat_enable,filter_linear_mipmap_anisotropic; uniform vec3 uKc=vec3(1.0,0.0,0.0); uniform float uKt=10.0; uniform float uKs=0.5; uniform vec3 uKr=vec3(1.0); uniform float uKk=0.0; uniform vec3 uSavG; uniform vec4 uEt=vec4(0.0);\n"
+	elif k.begins_with("ten"): D.append("TEN"); ek += "uniform vec3 uYc; uniform float uYs=0.06; uniform float uKz=0.0; uniform float uTer=0.0;\n"
 	elif k.begins_with("goz"): D.append("GOZ"); ek += "uniform vec3 uEy;\n"
 	elif k.begins_with("ruh"): D.append("RUH"); ek += "uniform float uK=1.0; uniform vec3 uC;\n"; say = true
 	elif k.begins_with("kum"): D.append("KUM"); ek += "uniform float uD=0.0; uniform float uGl=0.0; uniform float uK=1.0;\n"
@@ -126,14 +134,35 @@ func mat(i: int, tur: int, g: Dictionary) -> ShaderMaterial:
 	if tur == 3: D.append("SPR")
 	var kod := "shader_type spatial;\nrender_mode %s;\n" % ",".join(mod)
 	for q in D: kod += "#define %s\n" % q
-	kod += "#include \"res://kod/uber.gdshaderinc\"\n" + ek + "void vertex(){\n#include \"res://kod/uber_v.gdshaderinc\"\n" + ("{ float s1=length(MODEL_MATRIX[0].xyz),s2=length(MODEL_MATRIX[1].xyz); MODELVIEW_MATRIX=VIEW_MATRIX*mat4(INV_VIEW_MATRIX[0]*s1,INV_VIEW_MATRIX[1]*s2,INV_VIEW_MATRIX[2],MODEL_MATRIX[3]); }\n" if tur == 3 else "") + ("POINT_SIZE=%s;\n" % ("clamp(float(%f)*900.0/max(0.1,-(MODELVIEW_MATRIX*vec4(VERTEX,1.0)).z),1.0,64.0)" % h.sz if h.sa else "%f" % h.sz) if tur == 4 else "") + "}\nvoid fragment(){\n#include \"res://kod/uber_f.gdshaderinc\"\n}\n" + ("void light(){\n#include \"res://kod/ten_isik.gdshaderinc\"\n}\n" if "TEN" in D else "")
+	kod += "#include \"res://kod/uber.gdshaderinc\"\n" + ek + "void vertex(){\n#include \"res://kod/uber_v.gdshaderinc\"\n" + ("{ float s1=length(MODEL_MATRIX[0].xyz),s2=length(MODEL_MATRIX[1].xyz); MODELVIEW_MATRIX=VIEW_MATRIX*mat4(INV_VIEW_MATRIX[0]*s1,INV_VIEW_MATRIX[1]*s2,INV_VIEW_MATRIX[2],MODEL_MATRIX[3]); }\n" if tur == 3 else "") + ("POINT_SIZE=%s;\n" % ("clamp(float(%f)*900.0/max(0.1,-(MODELVIEW_MATRIX*vec4(VERTEX,1.0)).z),1.0,64.0)" % h.sz if h.sa else "%f" % h.sz) if tur == 4 else "") + "}\nvoid fragment(){\n#include \"res://kod/uber_f.gdshaderinc\"\n}\n" + ("void light(){\n#include \"res://kod/ten_isik.gdshaderinc\"\n}\n" if "TEN" in D else ("void light(){\n#include \"res://kod/kumas_isik.gdshaderinc\"\n}\n" if "KUMAS" in D else ""))
 	m.shader = shader(kod); m.set_shader_parameter("gn", gur); m.set_shader_parameter("boya", vek(h.c) if h.c else Vector3.ONE); m.set_shader_parameter("op", h.op); m.set_shader_parameter("emis", vek(h.em)); m.set_shader_parameter("puruz", h.r); m.set_shader_parameter("metal", h.m); m.set_shader_parameter("kes", h.at); m.set_shader_parameter("nsc", Vector2(h.ns[0], h.ns[1]) if h.ns is Array else Vector2.ONE)
 	for q in [["tMap", h.map, "RO", "FL"], ["tNor", h.nm, "RN", "FN"], ["tRuz", h.rm, "", ""], ["tAlfa", h.am, "", ""], ["tEm", h.emm, "", ""]]:
-		if q[1]: var t: Dictionary = dokular[int(q[1])]; m.set_shader_parameter(q[0], t.t); if q[2] != "": m.set_shader_parameter(q[2], Vector4(t.h.r[0], t.h.r[1], t.h.o[0], t.h.o[1])); m.set_shader_parameter(q[3], 1.0 if t.h.f else 0.0)
+		if q[1]: var t: Dictionary = dokular[int(q[1])]; if t.get("ad", "") != "": bagla(m, q[0], t.ad)
+		if q[1]: var t: Dictionary = dokular[int(q[1])]; if t.get("ad", "") == "": m.set_shader_parameter(q[0], t.t)
+		if q[1]: var t: Dictionary = dokular[int(q[1])]; if q[2] != "": m.set_shader_parameter(q[2], Vector4(t.h.r[0], t.h.r[1], t.h.o[0], t.h.o[1])); m.set_shader_parameter(q[3], 1.0 if t.h.f else 0.0)
 	if h.am and not h.map: var t: Dictionary = dokular[int(h.am)]; m.set_shader_parameter("RO", Vector4(t.h.r[0], t.h.r[1], t.h.o[0], t.h.o[1])); m.set_shader_parameter("FL", 1.0 if t.h.f else 0.0)
 	uygula(m, u); return m
 func ikili(m: ShaderMaterial, a: String, b: String, n: String) -> void:
-	m.set_shader_parameter(a, load("res://doku/%s_c.png" % n)); m.set_shader_parameter(b, load("res://doku/%s_y.png" % n))
+	bagla(m, a, "%s_c.png" % n); bagla(m, b, "%s_y.png" % n)
+## Sinema kademesi 4K kaplamaları kullanır; arka planda yüklenir, hazır olunca yerine geçer
+var SN := OS.get_cmdline_user_args(); var TB := {}; var T4 := {}; var bek4 := []; var dort4 := false
+func bagla(m: ShaderMaterial, p: String, ad: String) -> void:
+	if not TB.has(ad): TB[ad] = []
+	TB[ad].append([m, p]); m.set_shader_parameter(p, T4[ad] if T4.has(ad) else load("res://doku/" + ad))
+func ad4(ad: String) -> String: return "res://doku4/" + (ad.trim_suffix(".webp") + ".png" if ad.begins_with("esya_") else ad)
+func dortK(ac: bool) -> void:
+	if ac == dort4: return
+	dort4 = ac; bek4.clear()
+	if ac:
+		for ad in TB: if ResourceLoader.exists(ad4(ad)) and ResourceLoader.load_threaded_request(ad4(ad)) == OK: bek4.append(ad)
+	else:
+		T4.clear(); for ad in TB: for q in TB[ad]: q[0].set_shader_parameter(q[1], load("res://doku/" + ad))
+func bak4() -> void:
+	for ad in bek4.duplicate():
+		var d := ResourceLoader.load_threaded_get_status(ad4(ad)); if d == ResourceLoader.THREAD_LOAD_IN_PROGRESS: continue
+		bek4.erase(ad); if d != ResourceLoader.THREAD_LOAD_LOADED: continue
+		T4[ad] = ResourceLoader.load_threaded_get(ad4(ad)); for q in TB[ad]: q[0].set_shader_parameter(q[1], T4[ad])
+		if not isit: return
 
 func geoKoy(h: Dictionary, b: PackedByteArray, o: int) -> void:
 	var i := int(h.i); var A: Array = []; A.resize(Mesh.ARRAY_MAX); var p: Dictionary = h.p; var al := func(k: String) -> PackedByteArray: return b.slice(o + int(p[k][0]), o + int(p[k][0]) + int(p[k][1]))
@@ -202,6 +231,7 @@ func nesneKoy(h: Dictionary) -> void:
 		if n.k == 2: HEPG.append(r); RS.instance_set_custom_aabb(r, AABB(kamK - Vector3(220, 160, 220), Vector3(440, 420, 440)))
 		else: RS.instance_set_custom_aabb(r, AABB(Vector3(-900, -200, -900), Vector3(1800, 500, 1800)))
 	if String(malzB[n.m].key).begins_with("ground"): h.go = 0
+	var sab: bool = n.k != 1 and n.k != 3 and n.k != 4 and not malzB[n.m].tr; RS.instance_geometry_set_flag(r, RenderingServer.INSTANCE_FLAG_USE_BAKED_LIGHT, sab); RS.instance_geometry_set_flag(r, RenderingServer.INSTANCE_FLAG_USE_DYNAMIC_GI, true)
 	golgeK(n); matK(n)
 func golgeK(n: Dictionary) -> void:
 	var m: Dictionary = malzB[n.m]; var g: bool = bool(n.h.go) or (n.k == 0 and not String(m.key).begins_with("ground") and m.tip == "MeshStandardMaterial" and not m.tr and (String(m.key) != "" and n.h.fc)); if m.tr or m.has("kod") or String(m.key).begins_with("sac") or n.k > 2: g = false
@@ -252,7 +282,7 @@ func kareK(h: Dictionary, b: PackedByteArray, o: int, dt: float) -> void:
 			x.set_shader_parameter("itK", 1.0); x.set_shader_parameter("itA", A); x.set_shader_parameter("itE", E); x.set_shader_parameter("itY", vek(t[3])); x.set_shader_parameter("itM", t[5]); x.set_shader_parameter("haY", t[6]); if t[4]: x.set_shader_parameter("haM", matris(t[4]))
 	for k in h.u:
 		if G.get(k) != null: RS.global_shader_parameter_set(k, h.u[k] if h.u[k] is float else vek(h.u[k]))
-	var K: Array = h.k; kam.global_transform = Transform3D(Vector3(K[0], K[4], K[8]), Vector3(K[1], K[5], K[9]), Vector3(K[2], K[6], K[10]), Vector3(K[3], K[7], K[11])); kam.fov = clampf(h.fov, 2, 150); kutuTasi(); RS.global_shader_parameter_set("uKam", kam.global_position); ortam(h, dt); isiklar(h.IS)
+	var K: Array = h.k; kam.global_transform = Transform3D(Vector3(K[0], K[4], K[8]), Vector3(K[1], K[5], K[9]), Vector3(K[2], K[6], K[10]), Vector3(K[3], K[7], K[11])); kam.fov = clampf(h.fov, 2, 150); kutuTasi(); bak4(); RS.global_shader_parameter_set("uKam", kam.global_position); ortam(h, dt); isiklar(h.IS)
 
 var gkS := {}
 func gk(k: String, v: Variant) -> void:
@@ -274,7 +304,7 @@ func ortam(h: Dictionary, _dt: float) -> void:
 	var hc := Color((g.h1[0] * .65 + g.h2[0] * .35), (g.h1[1] * .65 + g.h2[1] * .35), (g.h1[2] * .65 + g.h2[2] * .35)); ort.ambient_light_color = hc.linear_to_srgb(); ort.ambient_light_sky_contribution = lerpf(.62, 0.0, u); ort.ambient_light_energy = lerpf((.40 * float(g.env) + .34 * float(g.hI)) * lerpf(1.0, 1.12, clampf(g.moon, 0, 1)), float(g.hI) * .30, u); ort.background_energy_multiplier = 1.0
 	var sf: float = f.storm; var sc: Array = f.sc; var fr := Color(g.sis[0], g.sis[1], g.sis[2]).lerp(Color(sc[0], sc[1], sc[2]) * .8, clampf(sf, 0, 1)); ort.fog_light_color = fr.linear_to_srgb(); ort.fog_light_energy = 1.0; ort.fog_density = float(g.sisD) * .62 + pow(sf, 1.5) * .22; ort.fog_sun_scatter = .22 * (1.0 - u); ort.fog_sky_affect = clampf(sf * 1.2, 0, 1)
 	ort.volumetric_fog_enabled = kalite > 1 and bool(h.o.hac); ort.volumetric_fog_density = (.002 + float(f.vol) * .018) * (1.0 - sf) if u < .5 else .012; ort.volumetric_fog_albedo = fr.linear_to_srgb().lerp(Color.WHITE, .4)
-	ort.tonemap_exposure = clampf(float(g.exp) * float(f.expo) * float(h.o.par) * 1.16 * (1.0 + .25 * u), 0.02, 6.0); ort.adjustment_contrast = clampf(float(f.con) + .05 * (1.0 - clampf(g.moon, 0, 1)) - .02 + float(h.o.kon) - 1.0, .6, 1.6); ort.adjustment_saturation = clampf(float(f.sat) * float(h.o.doy) * 1.18, 0, 2.2); ort.glow_intensity = float(f.bloom) * float(h.o.blo)
+	ort.tonemap_exposure = clampf(float(g.exp) * float(f.expo) * float(h.o.par) * 1.09 * (1.0 + .25 * u), 0.02, 6.0); ort.adjustment_contrast = clampf(float(f.con) + .05 * (1.0 - clampf(g.moon, 0, 1)) - .02 + float(h.o.kon) - 1.0, .6, 1.6); ort.adjustment_saturation = clampf(float(f.sat) * float(h.o.doy) * 1.18, 0, 2.2); ort.glow_intensity = float(f.bloom) * float(h.o.blo)
 	ort.ssr_enabled = (kalite > 1 and int(h.o.yan) > 0 or int(h.o.yan) == 2 and kalite == 1) and (float(h.u.get("uWet", 0.0)) > .05 or isit); var dof: float = f.dof; var ac := kalite > 0 and dof > .24 and bool(h.o.dof); kat.dof_blur_far_enabled = ac; kat.dof_blur_near_enabled = ac and f.odak > .7
 	if ac: kat.dof_blur_amount = clampf(dof * .085, .01, .16); kat.dof_blur_far_distance = f.odak * 1.12 + .10; kat.dof_blur_far_transition = maxf(.4, f.odak * 1.5); kat.dof_blur_near_distance = f.odak * .72; kat.dof_blur_near_transition = f.odak * .5
 func isiklar(L: Array) -> void:
@@ -293,7 +323,7 @@ var O := {}; var hale := 1.0
 var isit := false; var pcss := 0.0; var fsr := false
 ## k: 0 hızlı, 1 orta, 2 yüksek, 3 ultra. olc: iç çözünürlük oranı, 1 ve üstü tam keskin
 func kaliteKoy(k: int, olc := 1.0) -> void:
-	kalite = clampi(k, 0, 3); var v := get_viewport(); var gk_: int = kalite if int(O.get("golge", -1)) < 0 else int(O.golge); hale = O.get("hale", 1.0); var ao := bool(O.get("ao", 1))
+	var sin4 := k > 3; kalite = clampi(k, 0, 3); dortK(sin4 and not SN.has("--dokusuz")); var v := get_viewport(); var gk_: int = kalite if int(O.get("golge", -1)) < 0 else int(O.golge); hale = O.get("hale", 1.0); var ao := bool(O.get("ao", 1))
 	ort.ssao_enabled = kalite > 0 and ao; ort.ssil_enabled = kalite > 2 and ao; RS.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM if kalite > 2 else (RenderingServer.ENV_SSAO_QUALITY_LOW if kalite > 1 else RenderingServer.ENV_SSAO_QUALITY_VERY_LOW), true, .5, 2, 25, 70)
 	RS.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, .5, 3, 30, 80)
 	fsr = true; v.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2; v.scaling_3d_scale = clampf(olc, .5, 1.0); v.fsr_sharpness = .1; v.msaa_3d = Viewport.MSAA_DISABLED; v.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED; v.use_debanding = true
@@ -301,3 +331,6 @@ func kaliteKoy(k: int, olc := 1.0) -> void:
 	pcss = .06 if gk_ > 2 else 0.0; gunes.light_angular_distance = .55 if gk_ > 2 else 0.0; for i in isik: isik[i].light_size = pcss
 	var f: int = [RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][gk_]; RS.directional_soft_shadow_filter_set_quality(f); RS.positional_soft_shadow_filter_set_quality(f)
 	RS.sub_surface_scattering_set_quality([RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_DISABLED, RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_LOW, RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_LOW, RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_MEDIUM][kalite]); v.mesh_lod_threshold = [3.0, 2.0, 1.0, 1.0][kalite]
+	if sin4:
+		RS.directional_shadow_atlas_set_size(4096 if SN.has("--dokusuz") else 8192, true); RS.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH); RS.sub_surface_scattering_set_quality(RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_HIGH); v.mesh_lod_threshold = .5; RS.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_HIGH, true, .5, 2, 25, 70)
+	RS.environment_set_volumetric_fog_volume_size(96 if sin4 else 64, 96 if sin4 else 64); RS.camera_attributes_set_dof_blur_quality(RenderingServer.DOF_BLUR_QUALITY_HIGH if sin4 else RenderingServer.DOF_BLUR_QUALITY_MEDIUM, true)

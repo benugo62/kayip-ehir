@@ -2,10 +2,11 @@
 import os,shutil,re
 B=os.path.dirname(os.path.abspath(__file__))+'/';W=os.path.abspath(B+'../../web')+'/'
 shutil.rmtree(B+'js',ignore_errors=True);shutil.copytree(W+'js',B+'js');shutil.rmtree(B+'vendor',ignore_errors=True);shutil.copytree(W+'vendor',B+'vendor');shutil.copy(W+'index.html',B)
-for d,fs in(('hrk',None),('model',None),('esya',['esya.json']),('ses',[])):
+for d,fs in(('hrk',None),('model',None),('esya',['esya.json']),('ses',[]),('isik',['hacim.json'])):
     os.makedirs(B+'veri/assets/'+d,exist_ok=True)
     for f in(fs if fs is not None else os.listdir(W+'assets/'+d)):
-        if f.endswith('.json') and f!='hacim.json':shutil.copy(W+f'assets/{d}/{f}',B+f'veri/assets/{d}/{f}')
+        if f.endswith('.json'):shutil.copy(W+f'assets/{d}/{f}',B+f'veri/assets/{d}/{f}')
+if os.path.exists(B+'ek_veri/esya.json'):shutil.copy(B+'ek_veri/esya.json',B+'veri/assets/esya/esya.json')
 def yama(f,L):
     s=open(B+'js/'+f).read()
     for a,b in L:
@@ -124,6 +125,7 @@ yama('savas.js',[
 yama('tilki.js',[
 ("else if (G.stage === 4.5) { [tx, tz, want, look] = H.deepFox(d); }","else if (G.stage === 4.5) { [tx, tz, want, look] = H.deepFox(d); } else if ((H.tk = H.tilki2?.(d, dt))) { [tx, tz, want, look] = H.tk; }"),
 ])
+yama('core.js',[("Object.assign(Q, KD[l]);","l = Math.min(3, l); Object.assign(Q, KD[l]);"),("uWind: { value: 1 },","uWind: { value: 1 }, uRuz: { value: new THREE.Vector3() },")])
 yama('world.js',[("export function groundH(x, z) {","export function groundH(x, z) { if (x < -700 && W.vahaH) return W.vahaH(x, z);")])
 yama('rehber.js',[("if (G.fight) return G.stage === 5","if (G.stage === 7) return H.vahaGec?.() || ''; if (G.fight) return G.stage === 5"),("H.skip3(true); else if","H.skip3(true); else if (G.stage === 7) H.vahaGec(true); else if"),("if (s === 3) return pos.y","if (s === 7) return H.vahaHedef?.(); if (s === 3) return pos.y")])
 yama('gorev.js',[("on: () => fox.on && G.still > 1.2 &&","on: () => false && fox.on &&")])
@@ -134,3 +136,5 @@ if os.path.exists(B+'ek/en.json'):
 if os.path.exists(B+'ek/kalip.json'):
     e=open(B+'js/en.js').read();k='export const KALIP = [';assert k in e;open(B+'js/en.js','w').write(e.replace(k,k+''.join(json.dumps(q,ensure_ascii=False)+',\n' for q in json.load(open(B+'ek/kalip.json')))))
 yama('ui.js',[(" ipucu · Esc duraklat`"," ipucu · Esc duraklat · Boşluk yana kaç · 1-4 silah · K fotoğraf`")])
+yama('secenek.js',[("[3, 'Ultra'], [2, 'Yüksek'], [1, 'Orta'], [0, 'Hızlı']]","[4, 'Sinema'], [3, 'Ultra'], [2, 'Yüksek'], [1, 'Orta'], [0, 'Hızlı']]"),("Bütün görüntüyü tek seferde ayarlar. Yağmur, iskelet ve ışık sayısı oyunu bir sonraki açışında değişir.","Sinema: 4K kaplamalar ve en ince gölgeler. Çok güçlü ekran kartı ister.")])
+yama('geo.js',[("c.width = w; c.height = h; draw(c.getContext('2d'), w, h);","const kt = Math.max(w, h) <= 256 ? 3 : Math.max(w, h) <= 512 ? 2 : 1; c.width = w * kt; c.height = h * kt; { const x = c.getContext('2d'); x.scale(kt, kt); draw(x, w, h); }")])

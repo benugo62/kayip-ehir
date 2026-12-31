@@ -1,0 +1,5 @@
+(0,eval)(process.getBuiltinModule('fs').readFileSync('/home/user/kayip-ehir/araclar/goruntu/std3.js','utf8'));0@.3@
+BAS();G.lamp=false;M.place(0,-4,0);IL(4);KM(.45,.62,1.2,1.12,38)@.1@c3@5
+KM(2.3,2.5,1.4,.8,42);__g.inp.keys.KeyW=1;__g.inp.keys.ShiftLeft=1;IL(1.4)@.1@c4@3
+KM(.7,2.2,1.2,.75,42);IL(.4)@.1@c5@3
+__g.inp.keys.KeyW=0;IL(1);M.boy.show(false);M.mom.show(true);M.mom.pos.copy(M.boy.pos);M.mom.face(.4);{const a=M.mom;let t=0;for(let i=0;i<120;i++){a.update(1/60);__g.advance(1/60)}const p=a.pos;__kam=(c)=>{c.position.set(p.x+1.4,p.y+1.2,p.z+2.6);c.lookAt(p.x,p.y+.85,p.z);c.fov=42;c.updateProjectionMatrix()}}0@.1@c6@3

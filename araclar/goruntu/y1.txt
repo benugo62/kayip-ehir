@@ -1,0 +1,6 @@
+(0,eval)(process.getBuiltinModule('fs').readFileSync('/home/user/kayip-ehir/araclar/goruntu/std.js','utf8'));0@.3@
+window.B=KUR('boy',3,58,-1.0);UP(1.5);YAK(B,.62,.35,26,.02)@.1@b1@10
+YAK(B,.75,2.4,30,.05)@.1@b2@10
+{const y=B.yaw+.6,p=B.pos;CAM(p.x+Math.sin(y)*2.0,p.y+1.2,p.z+Math.cos(y)*2.0,p.x,p.y+.92,p.z,34)}0@.1@b3@10
+B.show(false);HEP.length=0;window.N=KUR('mother',3,58,-1.0);UP(1.5);YAK(N,.62,.55,26)@.1@b4@10
+N.show(false);HEP.length=0;window.D=KUR('father',3,58,-1.0);UP(1.5);YAK(D,.55,.55,26,-.03)@.1@b5@10
