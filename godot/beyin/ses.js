@@ -6,7 +6,7 @@ export async function loadAudio(s) { for (let i = 0; i < 51; i++) s(); } export 
 export function mix() { koy('kanal', O.muzik, O.ortam, O.konusma, O.efekt); } export function setVol(v) { vol.m = v; koy('ses', v); } let ask = 0; export function suspend(b) { ask = b ? 1 : 0; koy('dondur', ask); }
 export function sfx(n, g = 1, { rate = 1, pan = 0, at = 0, dur = 0, delay = 0, wet } = {}) { if (!hazir) return null; const id = no++; koy('efekt', id, ad(n), g, rate, pan, at, dur || 0, delay, wet ?? env.cave * .5); let gg = g; return { stop: (f = .3) => koy('kes', id, f), gain: { get value() { return gg; }, set value(v) { gg = v; koy('kis', id, v); }, setTargetAtTime(v) { gg = v; koy('kis', id, v); }, cancelScheduledValues() { }, linearRampToValueAtTime(v) { gg = v; koy('kis', id, v); }, setValueAtTime(v) { gg = v; koy('kis', id, v); } } }; }
 let si = 0; export function step(stone, g = 1) { si = (si + 1 + (Math.random() * 2 | 0)) % 4; sfx('steps', g, { at: (stone ? 4 + si : si) * .4, dur: .38, rate: .94 + Math.random() * .14 }); }
-const MUS = ['theme', 'sarki', 'explore', 'dark', 'chase', 'finale', 'ani', 'gece', 'dev', 'derin', 'ucus', 'fragman'], tgt = {};
+const MUS = ['theme', 'sarki', 'explore', 'dark', 'chase', 'finale', 'ani', 'gece', 'dev', 'derin', 'ucus', 'fragman', 'yilan', 'asylum'], tgt = {};
 export function loop(n, g, fade = 2, music = false) { const e = tgt[n]; tgt[n] = { g, fade, music, v: e?.v || 0, t0: e?.t0 ?? null, s: -1 }; }
 export function music(n, g = .75, fade = 2.5) { for (const k of MUS) if (k !== n && tgt[k]) loop(k, 0, fade, true); if (n) loop(n, g, fade, true); }
 export const musicTime = (n) => tgt[n]?.t0 != null ? simdi - tgt[n].t0 : null;

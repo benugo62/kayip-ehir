@@ -1,0 +1,7 @@
+window.K=__g.ek;window.M=__g.Gm;window.G=__g.G;window.IL=(s)=>{for(let i=0;i<s*30;i++)__g.advance(1/30)};window.X=K.VA.dbgV;window.SS=globalThis.__ses;0@@3
+document.querySelector('#asyb').click();0@@4
+document.querySelector('#asyb').textContent@@1
+K.EK.vaha=2;K.VA.basla();0@@6
+{const o=[];window.LG=[];const p=SS.push.bind(SS);SS.push=(...a)=>{for(const q of a)if(/dongu|dur$/.test(q[0]))LG.push(q.slice(0,3).join(':')+'@'+G.time.toFixed(1));return p(...a)};const t0=G.time;let c=0;for(let i=0;i<300&&!c;i++){IL(.034);if(X.YL.st==='giris'&&X.YL.v)c=G.time-t0}['cikis',+c.toFixed(2),X.YL.st]}
+IL(10);G.ko;M.music();IL(1);LG
+{let v=0;for(let i=0;i<1500&&X.YL.st!=='oldu';i++){IL(.1);__g.warS.hp=5;if(X.YL.ac&&i%9==0){M.H.ekVur({p:X.YL.h.clone(),dmg:1});v++}}IL(9);[v,X.YL.st,G.mode,LG]}

@@ -199,7 +199,9 @@ Deveyi sev|Pet the camel
 Önce su kapılarını açmalıyım.|I need to open the water gates first.
 Kum Yılanı|Sand Serpent
 Sinema|Cinema
-Sinema: 4K kaplamalar ve en ince gölgeler. Çok güçlü ekran kartı ister.|Cinema: 4K surfaces and the finest shadows. Needs a very powerful graphics card.'''
+Sinema: 4K kaplamalar ve en ince gölgeler. Çok güçlü ekran kartı ister.|Cinema: 4K surfaces and the finest shadows. Needs a very powerful graphics card.
+Kum Yılanı dövüşünün müziği:|Sand Serpent battle music:
+Diğer müzik ve sesler|Other music and sound'''
 D={a:b for a,b in(l.split('|') for l in T.split('\n'))}
 K=[["^(.+) · Boşluk yana kaç · 1-4 silah · K fotoğraf$","{0} · Space dodge · 1-4 weapons · K photo","yana kaç · 1-4"],
 ["^Aile hatırası (\\d+) / 12$","Family keepsake {0} / 12","Aile hatırası"],

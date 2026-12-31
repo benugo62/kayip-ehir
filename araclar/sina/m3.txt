@@ -1,0 +1,3 @@
+window.LG=[];{const SS=globalThis.__ses,p=SS.push.bind(SS);SS.push=(...a)=>{for(const q of a)if(/dongu/.test(q[0]))LG.push(q[1]);return p(...a)};const b=document.querySelector('#asyb'),f=b.onclick;b.onclick=(e)=>{LG.push('TIK '+new Error().stack.split('\n').slice(2,5).join('<').replace(/file:[^ ]*\//g,''));return f(e)}}0@@3
+document.querySelector('#asyb').click();0@@30
+LG

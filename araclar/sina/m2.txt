@@ -1,0 +1,7 @@
+window.LG=[];{const SS=globalThis.__ses,p=SS.push.bind(SS);SS.push=(...a)=>{for(const q of a)if(/dongu|dur$/.test(q[0]))LG.push(q.slice(0,3).join(':'));return p(...a)}}0@@3
+[__g.G.mode,document.querySelector('#asyb').textContent]
+document.querySelector('#asyb').click();0@@70
+[__g.G.mode,document.querySelector('#asyb').textContent,LG]
+document.querySelector('#asyb').click();0@@120
+[document.querySelector('#asyb').textContent,LG]
+const B=document.querySelector('#sarkib');window.N1=[];for(let i=0;i<3;i++){B.click();N1.push(B.textContent)}N1
